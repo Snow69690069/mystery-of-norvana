@@ -79,11 +79,11 @@ func _nine_patch(path: String, margin: float, content: float = -1.0) -> StyleBox
 	return style
 
 
-func _make_label(text: String, size: int = 38, color: Color = INK) -> Label:
+func _make_label(text: String, font_size: int = 38, color: Color = INK) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_override("font", _font())
-	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	return label
 

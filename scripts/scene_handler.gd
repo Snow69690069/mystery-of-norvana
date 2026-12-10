@@ -4,13 +4,15 @@ extends Node
 @export var game_scene_packed: PackedScene
 @export var buttons_scene_packed: PackedScene
 
-func _enter_tree() -> void:
+# _ready (not _enter_tree): autoloads like AudioManager must finish
+# their own _ready first, otherwise load_main_menu can abort on a
+# null audio player before the menu is ever added (black screen).
+func _ready() -> void:
 	load_main_menu("game_start")
 
 
 func load_main_menu(origin: String) -> void:
 	get_tree().paused = false
-	AudioManager.start_menu_music()
 	if origin == "end_game_screen" or origin == "pause_menu":
 		get_node("GameScene").queue_free()
 		await get_tree().process_frame
@@ -22,6 +24,8 @@ func load_main_menu(origin: String) -> void:
 	main_menu.about_pressed.connect(about_open)
 	main_menu.exit_pressed.connect(exit_game)
 	add_child(main_menu)
+	# Music last, deferred: menu must show even if audio is not ready.
+	AudioManager.call_deferred("start_menu_music")
 
 
 func new_game(origin: String) -> void:

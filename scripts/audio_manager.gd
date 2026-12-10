@@ -4,7 +4,7 @@ extends Node
 ## on the "Music" / "SFX" buses created by SettingsManager, so the volume
 ## sliders in Settings control them.
 
-const SAMPLE_RATE := 22050
+const SAMPLE_RATE := 16000 # lower rate: faster generation on mobile
 const MUSIC_VOLUME_DB := -14.0
 
 var _music_player: AudioStreamPlayer
@@ -12,6 +12,8 @@ var _sfx_players: Array[AudioStreamPlayer] = []
 var _sfx_index: int = 0
 var _streams: Dictionary = {}
 var _fade_tween: Tween
+var _music_wanted: bool = false
+var _streams_ready: bool = false
 
 
 func _ready() -> void:
@@ -26,13 +28,25 @@ func _ready() -> void:
 		player.bus = "SFX"
 		add_child(player)
 		_sfx_players.append(player)
-	_streams["music"] = _make_menu_music()
+	# Generate samples AFTER the first frames so the main menu can
+	# appear first; generating in _ready blocked startup on mobile.
+	call_deferred("_generate_streams")
+
+
+func _generate_streams() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
 	_streams["click"] = _make_click()
 	_streams["swing"] = _make_swing()
 	_streams["hit"] = _make_hit()
 	_streams["level_up"] = _make_level_up()
 	_streams["monster_death"] = _make_monster_death()
 	_streams["player_hurt"] = _make_player_hurt()
+	await get_tree().process_frame
+	_streams["music"] = _make_menu_music()
+	_streams_ready = true
+	if _music_wanted:
+		start_menu_music()
 
 
 func _ensure_audio_buses() -> void:
@@ -49,6 +63,11 @@ func _ensure_audio_buses() -> void:
 # ---------------------------------------------------------------- public API
 
 func start_menu_music() -> void:
+	_music_wanted = true
+	# Guards: called before _ready / before deferred generation must
+	# never error (an error here aborted menu loading = black screen).
+	if _music_player == null or not _streams.has("music"):
+		return
 	if _music_player.playing:
 		return
 	if _fade_tween and _fade_tween.is_valid():
@@ -59,7 +78,8 @@ func start_menu_music() -> void:
 
 
 func stop_menu_music() -> void:
-	if not _music_player.playing:
+	_music_wanted = false
+	if _music_player == null or not _music_player.playing:
 		return
 	if _fade_tween and _fade_tween.is_valid():
 		_fade_tween.kill()
@@ -93,7 +113,7 @@ func play_player_hurt() -> void:
 
 
 func _play_sfx(sound_name: String, volume_db: float) -> void:
-	if not _streams.has(sound_name):
+	if _sfx_players.is_empty() or not _streams.has(sound_name):
 		return
 	var player := _sfx_players[_sfx_index]
 	_sfx_index = (_sfx_index + 1) % _sfx_players.size()
