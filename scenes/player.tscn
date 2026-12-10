@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bom3k3cmq1f36" path="res://assets/tiny_swords_update010/Factions/Knights/Troops/Warrior/Blue/Warrior_Blue.png" id="2_onrkg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
-radius = 21.213203
+radius = 15.0
 
 [sub_resource type="Animation" id="Animation_onrkg"]
 length = 0.001
@@ -383,11 +383,11 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(10.658471, -139.5109)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
-radius = 19.0
-height = 64.0
+radius = 21.0
+height = 82.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
-size = Vector2(16.275959, 58.749985)
+size = Vector2(22, 72)
 
 [node name="player" type="CharacterBody2D" unique_id=1110235711 groups=["player"]]
 collision_layer = 3
@@ -401,7 +401,7 @@ hframes = 6
 vframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480177346]
-position = Vector2(0, -6)
+position = Vector2(2, -2)
 shape = SubResource("CircleShape2D_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1423596571]
@@ -423,12 +423,11 @@ input_pickable = false
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1923121668]
-position = Vector2(0, -32)
+position = Vector2(2, -40)
 shape = SubResource("CapsuleShape2D_onrkg")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1658083862]
 position = Vector2(-1.0000002, -10.999998)
-scale = Vector2(0.1, 0.1)
 collision_layer = 0
 collision_mask = 16
 input_pickable = false
@@ -436,9 +435,8 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=362193701]
-position = Vector2(67.33197, 8.116943)
+position = Vector2(7, 1)
 rotation = 0.4066617
-scale = Vector2(7.999999, 7.999999)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dwrn5s07q5paf" path="res://assets/tiny_swords_update010/Factions/Goblins/Troops/Torch/Purple/Torch_Purple.png" id="3_ga5te"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ga5te"]
-radius = 21.023796
+radius = 15.0
 
 [sub_resource type="Animation" id="Animation_mrqeg"]
 length = 0.001
@@ -346,11 +346,11 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-47.7866, -113.48659)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mrqeg"]
-radius = 29.0
-height = 68.0
+radius = 22.0
+height = 74.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5te"]
-size = Vector2(16.275959, 58.749985)
+size = Vector2(22, 68)
 
 [node name="enemy" type="CharacterBody2D" unique_id=1479181805 groups=["enemies"]]
 collision_layer = 2
@@ -365,7 +365,7 @@ hframes = 7
 vframes = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1452905161]
-position = Vector2(0, 9)
+position = Vector2(-4, 10)
 shape = SubResource("CircleShape2D_ga5te")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1545848041]
@@ -381,26 +381,24 @@ parameters/attack/TimeScale/scale = 1.0
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=515181776]
 path_postprocessing = 1
 avoidance_enabled = true
-radius = 48.0
+radius = 24.0
 neighbor_distance = 128.0
 max_speed = 128.0
 debug_use_custom = true
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=928470421]
-position = Vector2(83, 44)
 collision_layer = 16
 collision_mask = 0
 input_pickable = false
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2107681829]
-position = Vector2(-84, -59)
+position = Vector2(-6, -18)
 shape = SubResource("CapsuleShape2D_mrqeg")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=405981746]
 position = Vector2(-32, -55)
 rotation = -1.6580628
-scale = Vector2(0.1, 0.1)
 collision_layer = 0
 collision_mask = 32
 input_pickable = false
@@ -408,9 +406,8 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=294558306]
-position = Vector2(-45.62433, -38.966797)
+position = Vector2(-5, -4)
 rotation = 0.4066617
-scale = Vector2(7.9999986, 7.9999986)
 shape = SubResource("RectangleShape2D_ga5te")
 
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
