@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bf3cxwffm2e3m" path="res://assets/ui/menu_button_1b99.png" id="4_mx0kw"]
 [ext_resource type="Texture2D" uid="uid://ktfo766hmchd" path="res://assets/tiny_swords_free/UI Elements/UI Elements/Icons/Icon_07.png" id="4_w4oxd"]
 
-[ext_resource type="Texture2D" uid="uid://dsqtq2omw4vru" path="res://assets/tiny_swords_free/UI Elements/UI Elements/Icons/Icon_05.png" id="5_inv01"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory_bag.png" id="5_inv01"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tg4cr"]
 radius = 30.0
@@ -78,7 +78,7 @@ action = "menu"
 
 [node name="Inventory" type="TouchScreenButton" parent="Control" unique_id=987654321]
 position = Vector2(1020, -132.832)
-scale = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("5_inv01")
 texture_pressed = ExtResource("5_inv01")
 shape = SubResource("CircleShape2D_tg4cr")
