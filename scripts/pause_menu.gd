@@ -12,18 +12,22 @@ func _ready() -> void:
 
 
 func _on_resume_pressed() -> void:
+	AudioManager.play_click()
 	resume.emit("pause_menu")
 
 
 
 func _on_settings_pressed() -> void:
+	AudioManager.play_click()
 	settings.emit("pause_menu")
 
 
 func _on_main_menu_pressed() -> void:
+	AudioManager.play_click()
 	main_menu.emit("pause_menu")
 
 
 func _on_exit_pressed() -> void:
+	AudioManager.play_click()
 	exit.emit("pause_menu")
 	print("Ola")

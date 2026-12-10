@@ -9,6 +9,7 @@ func _ready() -> void:
 
 
 func _on_menu_pressed() -> void:
+	AudioManager.play_click()
 	menu.emit("pause_menu")
 
 

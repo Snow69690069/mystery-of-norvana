@@ -82,6 +82,7 @@ func attack() -> void:
 	if state == State.ATTACK:
 		return
 	state = State.ATTACK
+	AudioManager.play_swing()
 	
 	#
 	var attack_dir: Vector2
@@ -100,6 +101,7 @@ func attack() -> void:
 
 func take_damage(damage_taken: int) -> void:
 	hitpoints -= damage_taken
+	AudioManager.play_player_hurt()
 	if hitpoints <= 0:
 		death()
 
@@ -110,5 +112,6 @@ func death() -> void:
 	
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
+	AudioManager.play_hit()
 	area.owner.take_damage(attack_damage)
 	print("Entered")

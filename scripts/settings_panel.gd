@@ -160,10 +160,12 @@ func _on_language_selected(index: int) -> void:
 
 
 func _on_reset_pressed() -> void:
+	AudioManager.play_click()
 	SettingsManager.reset_settings()
 	_refresh_from_settings()
 
 
 func _on_back_pressed() -> void:
+	AudioManager.play_click()
 	closed.emit()
 	queue_free()

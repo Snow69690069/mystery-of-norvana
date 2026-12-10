@@ -13,4 +13,5 @@ func take_damage(damage_taken: int) -> void:
 
 
 func death() -> void:
+	AudioManager.play_monster_death()
 	queue_free()

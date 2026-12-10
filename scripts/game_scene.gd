@@ -60,6 +60,7 @@ func experience_gained(exp_gain: int) -> void:
 
 
 func level_up(new_experience: int) -> void:
+	AudioManager.play_level_up()
 	print("yay, I got more powerful")
 	new_experience -= LevelData.LEVEL_THRESHOLDS[PlayerData.level - 1]
 	PlayerData.level += 1

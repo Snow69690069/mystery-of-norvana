@@ -10,6 +10,7 @@ func _enter_tree() -> void:
 
 func load_main_menu(origin: String) -> void:
 	get_tree().paused = false
+	AudioManager.start_menu_music()
 	if origin == "end_game_screen" or origin == "pause_menu":
 		get_node("GameScene").queue_free()
 		await get_tree().process_frame
@@ -24,6 +25,7 @@ func load_main_menu(origin: String) -> void:
 
 
 func new_game(origin: String) -> void:
+	AudioManager.stop_menu_music()
 	print("new_game called, scene: ", game_scene_packed)
 	print("game_scene children: ")
 	if origin == "main_menu":

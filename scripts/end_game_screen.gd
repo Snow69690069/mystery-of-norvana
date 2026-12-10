@@ -14,8 +14,10 @@ func _ready() -> void:
 
 
 func _on_replay_pressed() -> void:
+	AudioManager.play_click()
 	repeat_level.emit("end_game_screen")
 
 
 func _on_main_menu_pressed() -> void:
+	AudioManager.play_click()
 	main_menu.emit("end_game_screen")

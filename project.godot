@@ -19,6 +19,7 @@ boot_splash/image="res://assets/tiny_swords_update010/Deco/18.png"
 [autoload]
 
 SettingsManager="*res://scripts/settings_manager.gd"
+AudioManager="*res://scripts/audio_manager.gd"
 PlayerData="*res://scripts/player_data.gd"
 LevelData="*res://scripts/level_data.gd"
 

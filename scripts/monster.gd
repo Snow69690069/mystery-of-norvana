@@ -119,6 +119,7 @@ func take_damage(damage_taken: int) -> void:
 
 
 func death() -> void:
+	AudioManager.play_monster_death()
 	print("enemy died")
 	died.emit(exp_reward)
 	var death_scene: Node2D = death_packed.instantiate()
