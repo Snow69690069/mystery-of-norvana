@@ -41,6 +41,7 @@ func _generate_streams() -> void:
 	_streams["level_up"] = _make_level_up()
 	_streams["monster_death"] = _make_monster_death()
 	_streams["player_hurt"] = _make_player_hurt()
+	_streams["point_collect"] = _make_point_collect()
 	await get_tree().process_frame
 	_streams["music"] = _make_menu_music()
 	if _music_wanted:
@@ -108,6 +109,10 @@ func play_monster_death() -> void:
 
 func play_player_hurt() -> void:
 	_play_sfx("player_hurt", -8.0)
+
+
+func play_point_collect() -> void:
+	_play_sfx("point_collect", -10.0)
 
 
 func _play_sfx(sound_name: String, volume_db: float) -> void:
@@ -266,4 +271,12 @@ func _make_player_hurt() -> AudioStreamWAV:
 	var buffer := PackedFloat32Array()
 	buffer.resize(int(0.22 * SAMPLE_RATE))
 	_add_tone(buffer, 0.0, 0.22, 240.0, 150.0, 0.32, 0.005, 0.5)
+	return _to_stream(buffer)
+
+
+func _make_point_collect() -> AudioStreamWAV:
+	var buffer := PackedFloat32Array()
+	buffer.resize(int(0.22 * SAMPLE_RATE))
+	_add_tone(buffer, 0.0, 0.14, 988.0, 988.0, 0.26, 0.004, 0.15)
+	_add_tone(buffer, 0.07, 0.15, 1319.0, 1319.0, 0.26, 0.004, 0.15)
 	return _to_stream(buffer)

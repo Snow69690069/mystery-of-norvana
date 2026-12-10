@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-signal died(exp: int)
+signal died(exp: int, drop_position: Vector2)
 
 enum State {
 	IDLE,
@@ -128,10 +128,14 @@ func death() -> void:
 	state = State.DEAD
 	AudioManager.play_monster_death()
 	print("enemy died")
-	died.emit(exp_reward)
+	died.emit(exp_reward, global_position)
 	var death_scene: Node2D = death_packed.instantiate()
-	death_scene .position = global_position + Vector2(0.0,-32.0)
-	%Effects.add_child(death_scene)
+	death_scene.position = global_position + Vector2(0.0, -32.0)
+	var effects: Node = get_tree().get_first_node_in_group("effects")
+	if effects != null:
+		effects.add_child(death_scene)
+	elif get_parent() != null:
+		get_parent().add_child(death_scene)
 	queue_free()
 
 
