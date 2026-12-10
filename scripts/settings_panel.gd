@@ -38,6 +38,7 @@ var _language_option: OptionButton
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	clip_contents = true
 	_build_ui()
 	_refresh_from_settings()
 
@@ -90,14 +91,14 @@ func _make_label(text: String, font_size: int = 38, color: Color = INK) -> Label
 
 func _make_title() -> Control:
 	var ribbon := PanelContainer.new()
-	ribbon.custom_minimum_size = Vector2(0, 118)
+	ribbon.custom_minimum_size = Vector2(0, 92)
 	ribbon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style := _nine_patch(RIBBON_TEX, 64.0, 10.0)
 	if style is StyleBoxTexture:
 		(style as StyleBoxTexture).texture_margin_top = 18.0
 		(style as StyleBoxTexture).texture_margin_bottom = 18.0
 	ribbon.add_theme_stylebox_override("panel", style)
-	var title := _make_label("Settings", 68, Color.WHITE)
+	var title := _make_label("Settings", 54, Color.WHITE)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", Color(0.25, 0.08, 0.08))
@@ -108,14 +109,14 @@ func _make_title() -> Control:
 
 func _make_heading(text: String) -> Control:
 	var ribbon := PanelContainer.new()
-	ribbon.custom_minimum_size = Vector2(0, 64)
+	ribbon.custom_minimum_size = Vector2(0, 52)
 	ribbon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style := _nine_patch(RIBBON_BLUE_TEX, 64.0, 6.0)
 	if style is StyleBoxTexture:
 		(style as StyleBoxTexture).texture_margin_top = 14.0
 		(style as StyleBoxTexture).texture_margin_bottom = 14.0
 	ribbon.add_theme_stylebox_override("panel", style)
-	var label := _make_label(text, 40, Color.WHITE)
+	var label := _make_label(text, 34, Color.WHITE)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_outline_color", Color(0.05, 0.18, 0.25))
@@ -129,7 +130,7 @@ func _make_slider() -> HSlider:
 	slider.min_value = 0.0
 	slider.max_value = 100.0
 	slider.step = 1.0
-	slider.custom_minimum_size = Vector2(360, 56)
+	slider.custom_minimum_size = Vector2(140, 48)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	# Wooden track with a teal/gold filled portion, round button grabber.
@@ -162,9 +163,9 @@ func _make_slider() -> HSlider:
 func _make_check(text: String) -> CheckBox:
 	var check := CheckBox.new()
 	check.text = text
-	check.custom_minimum_size = Vector2(0, 64)
+	check.custom_minimum_size = Vector2(0, 54)
 	check.add_theme_font_override("font", _font())
-	check.add_theme_font_size_override("font_size", 38)
+	check.add_theme_font_size_override("font_size", 34)
 	check.add_theme_color_override("font_color", INK)
 	check.add_theme_color_override("font_hover_color", INK_SOFT)
 	check.add_theme_color_override("font_pressed_color", INK)
@@ -189,7 +190,7 @@ func _style_button(button: Button, red: bool = false) -> void:
 	button.add_theme_stylebox_override("focus",
 		_nine_patch(BTN_HOVER_TEX, 32.0, 12.0))
 	button.add_theme_font_override("font", _font())
-	button.add_theme_font_size_override("font_size", 42)
+	button.add_theme_font_size_override("font_size", 36)
 	button.add_theme_color_override("font_color", Color.WHITE)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
 	button.add_theme_color_override("font_pressed_color", Color(1, 0.95, 0.85))
@@ -200,7 +201,7 @@ func _style_button(button: Button, red: bool = false) -> void:
 func _make_button(text: String, red: bool = false) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size = Vector2(320, 92)
+	button.custom_minimum_size = Vector2(230, 72)
 	_style_button(button, red)
 	return button
 
@@ -208,14 +209,15 @@ func _make_button(text: String, red: bool = false) -> Button:
 func _add_slider_row(parent: VBoxContainer, label_text: String,
 		slider: HSlider) -> Label:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 28)
-	var label := _make_label(label_text)
-	label.custom_minimum_size = Vector2(320, 0)
+	row.add_theme_constant_override("separation", 18)
+	var label := _make_label(label_text, 34)
+	label.custom_minimum_size = Vector2(210, 0)
+	label.clip_text = true
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(label)
 	row.add_child(slider)
-	var value := _make_label("100%", 36, INK_SOFT)
-	value.custom_minimum_size = Vector2(110, 0)
+	var value := _make_label("100%", 32, INK_SOFT)
+	value.custom_minimum_size = Vector2(78, 0)
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(value)
@@ -233,25 +235,25 @@ func _build_ui() -> void:
 	# Full-screen parchment panel with a small margin on every side.
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 56)
-	margin.add_theme_constant_override("margin_right", 56)
-	margin.add_theme_constant_override("margin_top", 36)
-	margin.add_theme_constant_override("margin_bottom", 36)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 18)
+	margin.add_theme_constant_override("margin_bottom", 18)
 	add_child(margin)
 
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var panel_style := _nine_patch(PANEL_TEX, 64.0)
-	panel_style.content_margin_left = 110
-	panel_style.content_margin_right = 110
-	panel_style.content_margin_top = 64
-	panel_style.content_margin_bottom = 56
+	panel_style.content_margin_left = 52
+	panel_style.content_margin_right = 52
+	panel_style.content_margin_top = 40
+	panel_style.content_margin_bottom = 36
 	panel.add_theme_stylebox_override("panel", panel_style)
 	margin.add_child(panel)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 22)
+	vbox.add_theme_constant_override("separation", 14)
 	panel.add_child(vbox)
 
 	vbox.add_child(_make_title())
@@ -259,12 +261,14 @@ func _build_ui() -> void:
 	# Two columns on landscape: Audio | Game.
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_theme_constant_override("separation", 72)
+	columns.add_theme_constant_override("separation", 40)
+	columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_child(columns)
 
 	var audio_col := VBoxContainer.new()
 	audio_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	audio_col.add_theme_constant_override("separation", 26)
+	audio_col.add_theme_constant_override("separation", 18)
+	audio_col.size_flags_stretch_ratio = 1.15
 	columns.add_child(audio_col)
 	audio_col.add_child(_make_heading("Audio"))
 
@@ -288,7 +292,8 @@ func _build_ui() -> void:
 
 	var game_col := VBoxContainer.new()
 	game_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	game_col.add_theme_constant_override("separation", 26)
+	game_col.add_theme_constant_override("separation", 18)
+	game_col.size_flags_stretch_ratio = 0.85
 	columns.add_child(game_col)
 	game_col.add_child(_make_heading("Game"))
 
@@ -301,15 +306,16 @@ func _build_ui() -> void:
 	game_col.add_child(_fullscreen_check)
 
 	var lang_row := HBoxContainer.new()
-	lang_row.add_theme_constant_override("separation", 28)
-	var lang_label := _make_label("Language")
-	lang_label.custom_minimum_size = Vector2(260, 0)
+	lang_row.add_theme_constant_override("separation", 18)
+	var lang_label := _make_label("Language", 34)
+	lang_label.custom_minimum_size = Vector2(170, 0)
+	lang_label.clip_text = true
 	lang_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lang_row.add_child(lang_label)
 	_language_option = OptionButton.new()
 	_language_option.add_item("English", 0)
 	_language_option.add_item("Hindi", 1)
-	_language_option.custom_minimum_size = Vector2(320, 84)
+	_language_option.custom_minimum_size = Vector2(190, 68)
 	_language_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_button(_language_option)
 	_language_option.item_selected.connect(_on_language_selected)
@@ -318,7 +324,7 @@ func _build_ui() -> void:
 
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	buttons.add_theme_constant_override("separation", 36)
+	buttons.add_theme_constant_override("separation", 28)
 	var reset_button := _make_button("Reset", true)
 	reset_button.pressed.connect(_on_reset_pressed)
 	buttons.add_child(reset_button)
