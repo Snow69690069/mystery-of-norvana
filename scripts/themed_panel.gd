@@ -16,6 +16,12 @@ const BTN_HOVER_TEX := UI + "Buttons/Button_Hover_9Slides.png"
 const BTN_PRESSED_TEX := UI + "Buttons/Button_Blue_9Slides_Pressed.png"
 const BTN_RED_TEX := UI + "Buttons/Button_Red_9Slides.png"
 const BTN_RED_PRESSED_TEX := UI + "Buttons/Button_Red_9Slides_Pressed.png"
+# Downloaded Kenney UI Pack RPG Expansion textures (CC0), copied to
+# assets/ui/kenney/ — pack UI, not generated textures.
+const KENNEY := "res://assets/ui/kenney/"
+const KENNEY_BTN_TEX := KENNEY + "buttonLong_brown.png"
+const KENNEY_BTN_HOVER_TEX := KENNEY + "buttonLong_beige.png"
+const KENNEY_BTN_PRESSED_TEX := KENNEY + "buttonLong_brown_pressed.png"
 
 const INK := Color(0.29, 0.17, 0.08)
 const INK_SOFT := Color(0.45, 0.30, 0.16)
@@ -138,13 +144,13 @@ func make_button(text: String, red: bool = false) -> Button:
 	button.custom_minimum_size = Vector2(260, 84)
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.add_theme_stylebox_override("normal",
-		nine_patch(BTN_RED_TEX if red else BTN_TEX, 32.0, 12.0))
+		nine_patch(BTN_RED_TEX if red else KENNEY_BTN_TEX, 24.0, 12.0))
 	button.add_theme_stylebox_override("hover",
-		nine_patch(BTN_RED_TEX if red else BTN_HOVER_TEX, 32.0, 12.0))
+		nine_patch(BTN_RED_TEX if red else KENNEY_BTN_HOVER_TEX, 24.0, 12.0))
 	button.add_theme_stylebox_override("pressed",
-		nine_patch(BTN_RED_PRESSED_TEX if red else BTN_PRESSED_TEX, 32.0, 12.0))
+		nine_patch(BTN_RED_PRESSED_TEX if red else KENNEY_BTN_PRESSED_TEX, 24.0, 12.0))
 	button.add_theme_stylebox_override("focus",
-		nine_patch(BTN_HOVER_TEX, 32.0, 12.0))
+		nine_patch(KENNEY_BTN_HOVER_TEX, 24.0, 12.0))
 	button.add_theme_font_override("font", font())
 	button.add_theme_font_size_override("font_size", 46)
 	button.add_theme_color_override("font_color", Color.WHITE)

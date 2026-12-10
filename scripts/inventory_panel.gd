@@ -6,6 +6,8 @@ extends "res://scripts/themed_panel.gd"
 ## while open, this panel runs PROCESS_MODE_ALWAYS via the base.
 
 const ICONS := "res://assets/tiny_swords_free/UI Elements/UI Elements/Icons/"
+# Downloaded Kenney pack textures (CC0) in assets/ui/kenney/.
+const KENNEY := "res://assets/ui/kenney/"
 const SLOT_COUNT := 12
 const COLUMNS := 6
 
@@ -52,6 +54,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_content(vbox: VBoxContainer) -> void:
 	vbox.add_child(_make_status_bar())
+	var divider := TextureRect.new()
+	divider.texture = tex(KENNEY + "divider-000.png")
+	divider.custom_minimum_size = Vector2(0, 24)
+	divider.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	divider.stretch_mode = TextureRect.STRETCH_SCALE
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(divider)
 
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
@@ -70,7 +79,11 @@ func _build_content(vbox: VBoxContainer) -> void:
 
 
 func _make_status_bar() -> Control:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel",
+		nine_patch(KENNEY + "panel_beigeLight.png", 24.0, 14.0))
 	var bar := HBoxContainer.new()
+	panel.add_child(bar)
 	bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	bar.add_theme_constant_override("separation", 64)
 
@@ -90,19 +103,16 @@ func _make_status_bar() -> Control:
 
 	_hp_label = make_label("HP  -", 48)
 	bar.add_child(_hp_label)
-	return bar
+	return panel
 
 
-func _slot_style(bg: Color, border: Color, width: int) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = bg
-	style.border_color = border
-	style.set_border_width_all(width)
-	style.set_corner_radius_all(14)
-	style.shadow_color = Color(0, 0, 0, 0.25)
-	style.shadow_size = 4
-	style.shadow_offset = Vector2(0, 3)
-	return style
+func _slot_style(selected: bool) -> StyleBox:
+	# Kenney RPG Expansion inset panels: brown slot, light beige
+	# when selected/hovered. nine_patch falls back to a flat style
+	# if the PNG has not been uploaded/pulled yet.
+	var file_name: String = "panelInset_beigeLight.png" if selected \
+		else "panelInset_brown.png"
+	return nine_patch(KENNEY + file_name, 20.0)
 
 
 func _make_slot(index: int, item: Dictionary) -> Control:
@@ -150,13 +160,8 @@ func _make_slot(index: int, item: Dictionary) -> Control:
 func _make_tooltip() -> Control:
 	var tip := PanelContainer.new()
 	tip.custom_minimum_size = Vector2(0, 150)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(1, 0.97, 0.88, 0.65)
-	style.border_color = WOOD_DARK
-	style.set_border_width_all(4)
-	style.set_corner_radius_all(16)
-	style.set_content_margin_all(20)
-	tip.add_theme_stylebox_override("panel", style)
+	tip.add_theme_stylebox_override("panel",
+		nine_patch(KENNEY + "panel_beige.png", 24.0, 20.0))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 32)
@@ -185,18 +190,18 @@ func _select_slot(index: int) -> void:
 		var slot := _slots[i]
 		if i == index:
 			slot.add_theme_stylebox_override("normal",
-				_slot_style(WOOD_LIGHT, GOLD, 8))
+				_slot_style(true))
 			slot.add_theme_stylebox_override("hover",
-				_slot_style(WOOD_LIGHT, GOLD, 8))
+				_slot_style(true))
 			slot.add_theme_stylebox_override("pressed",
-				_slot_style(WOOD_LIGHT, GOLD, 8))
+				_slot_style(true))
 		else:
 			slot.add_theme_stylebox_override("normal",
-				_slot_style(WOOD, WOOD_DARK, 4))
+				_slot_style(false))
 			slot.add_theme_stylebox_override("hover",
-				_slot_style(WOOD_LIGHT, WOOD_DARK, 4))
+				_slot_style(true))
 			slot.add_theme_stylebox_override("pressed",
-				_slot_style(WOOD_LIGHT, GOLD, 6))
+				_slot_style(true))
 	AudioManager.play_click()
 	_refresh_tooltip()
 
