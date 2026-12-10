@@ -43,8 +43,17 @@ func new_game(origin: String) -> void:
 	
 	
 func setting_open(_origin: String) -> void:
-	#
-	pass
+	if has_node("SettingsLayer"):
+		return
+	var layer := CanvasLayer.new()
+	layer.name = "SettingsLayer"
+	layer.layer = 10
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	var panel: Control = preload("res://scripts/settings_panel.gd").new()
+	panel.name = "SettingsPanel"
+	panel.closed.connect(layer.queue_free)
+	layer.add_child(panel)
 
 
 func about_open(_origin: String) -> void:
