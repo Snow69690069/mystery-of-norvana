@@ -1,0 +1,63 @@
+File moves during 2026-12-10 path cleanup (old -> new):
+background.tscn -> scenes/background.tscn
+canvas_layer.tscn -> scenes/canvas_layer.tscn
+death.tscn -> scenes/death.tscn
+end_game_screen.tscn -> scenes/end_game_screen.tscn
+game_scene.tscn -> scenes/game_scene.tscn
+main_menu.tscn -> scenes/main_menu.tscn
+meow.tscn -> scenes/meow.tscn
+monster.tscn -> scenes/monster.tscn
+pause_menu.tscn -> scenes/pause_menu.tscn
+player.tscn -> scenes/player.tscn
+scene_handler.tscn -> scenes/scene_handler.tscn
+world_tscn.tscn -> scenes/world_tscn.tscn
+buttons.gd -> scripts/buttons.gd
+buttons.gd.uid -> scripts/buttons.gd.uid
+death.gd -> scripts/death.gd
+death.gd.uid -> scripts/death.gd.uid
+end_game_screen.gd -> scripts/end_game_screen.gd
+end_game_screen.gd.uid -> scripts/end_game_screen.gd.uid
+enemy.gd -> scripts/enemy.gd
+enemy.gd.uid -> scripts/enemy.gd.uid
+equations.gd -> scripts/equations.gd
+equations.gd.uid -> scripts/equations.gd.uid
+game_scene.gd -> scripts/game_scene.gd
+game_scene.gd.uid -> scripts/game_scene.gd.uid
+level_data.gd -> scripts/level_data.gd
+level_data.gd.uid -> scripts/level_data.gd.uid
+main_menu.gd -> scripts/main_menu.gd
+main_menu.gd.uid -> scripts/main_menu.gd.uid
+monster.gd -> scripts/monster.gd
+monster.gd.uid -> scripts/monster.gd.uid
+pause_menu.gd -> scripts/pause_menu.gd
+pause_menu.gd.uid -> scripts/pause_menu.gd.uid
+player.gd -> scripts/player.gd
+player.gd.uid -> scripts/player.gd.uid
+player_data.gd -> scripts/player_data.gd
+player_data.gd.uid -> scripts/player_data.gd.uid
+scene_handler.gd -> scripts/scene_handler.gd
+scene_handler.gd.uid -> scripts/scene_handler.gd.uid
+propscliffs.tres -> resources/propscliffs.tres
+PirataOne-Regular.ttf -> assets/fonts/PirataOne-Regular.ttf
+PirataOne-Regular.ttf.import -> assets/fonts/PirataOne-Regular.ttf.import
+recourses/BigBar_Base-9ee4.png -> assets/ui/BigBar_Base-9ee4.png
+recourses/BigBar_Base-9ee4.png.import -> assets/ui/BigBar_Base-9ee4.png.import
+recourses/BigBar_Base-9f37.png -> assets/ui/BigBar_Base-9f37.png
+recourses/BigBar_Base-9f37.png.import -> assets/ui/BigBar_Base-9f37.png.import
+recourses/MediavelFree.png -> assets/ui/MediavelFree.png
+recourses/MediavelFree.png.import -> assets/ui/MediavelFree.png.import
+recourses/Menu button-1b99.png -> assets/ui/menu_button_1b99.png
+recourses/Menu button-1b99.png.import -> assets/ui/menu_button_1b99.png.import
+recourses/Menu button-1ba5.png -> assets/ui/menu_button_1ba5.png
+recourses/Menu button-1ba5.png.import -> assets/ui/menu_button_1ba5.png.import
+recourses/Menu button-f1c7.png -> assets/ui/menu_button_f1c7.png
+recourses/Menu button-f1c7.png.import -> assets/ui/menu_button_f1c7.png.import
+recourses/Menu button-f1e5.png -> assets/ui/menu_button_f1e5.png
+recourses/Menu button-f1e5.png.import -> assets/ui/menu_button_f1e5.png.import
+recourses/Menu button-f1f4.png -> assets/ui/menu_button_f1f4.png
+recourses/Menu button-f1f4.png.import -> assets/ui/menu_button_f1f4.png.import
+recourses/app picture-1836.png -> assets/ui/app_picture_1836.png
+recourses/app picture-1836.png.import -> assets/ui/app_picture_1836.png.import
+Tiny Swords (Free Pack) -> assets/tiny_swords_free
+Tiny Swords (Update 010) -> assets/tiny_swords_update010
+README.md -> docs/godot_ai_README.md
