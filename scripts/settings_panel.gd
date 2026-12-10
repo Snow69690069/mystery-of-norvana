@@ -114,14 +114,14 @@ func _make_label(text: String, font_size: int = 38, color: Color = INK) -> Label
 
 func _make_title() -> Control:
 	var ribbon := PanelContainer.new()
-	ribbon.custom_minimum_size = Vector2(0, 92)
+	ribbon.custom_minimum_size = Vector2(0, 124)
 	ribbon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style := _nine_patch(RIBBON_TEX, 64.0, 10.0)
 	if style is StyleBoxTexture:
 		(style as StyleBoxTexture).texture_margin_top = 18.0
 		(style as StyleBoxTexture).texture_margin_bottom = 18.0
 	ribbon.add_theme_stylebox_override("panel", style)
-	var title := _make_label("Settings", 54, Color.WHITE)
+	var title := _make_label("Settings", 76, Color.WHITE)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", Color(0.25, 0.08, 0.08))
@@ -132,14 +132,14 @@ func _make_title() -> Control:
 
 func _make_heading(text: String) -> Control:
 	var ribbon := PanelContainer.new()
-	ribbon.custom_minimum_size = Vector2(0, 52)
+	ribbon.custom_minimum_size = Vector2(0, 80)
 	ribbon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style := _nine_patch(RIBBON_BLUE_TEX, 64.0, 6.0)
 	if style is StyleBoxTexture:
 		(style as StyleBoxTexture).texture_margin_top = 14.0
 		(style as StyleBoxTexture).texture_margin_bottom = 14.0
 	ribbon.add_theme_stylebox_override("panel", style)
-	var label := _make_label(text, 34, Color.WHITE)
+	var label := _make_label(text, 50, Color.WHITE)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_outline_color", Color(0.05, 0.18, 0.25))
@@ -188,7 +188,7 @@ func _make_check(text: String) -> CheckBox:
 	check.text = text
 	check.custom_minimum_size = Vector2(0, 54)
 	check.add_theme_font_override("font", _font())
-	check.add_theme_font_size_override("font_size", 34)
+	check.add_theme_font_size_override("font_size", 42)
 	check.add_theme_color_override("font_color", INK)
 	check.add_theme_color_override("font_hover_color", INK_SOFT)
 	check.add_theme_color_override("font_pressed_color", INK)
@@ -213,7 +213,8 @@ func _style_button(button: Button, red: bool = false) -> void:
 	button.add_theme_stylebox_override("focus",
 		_nine_patch(BTN_HOVER_TEX, 32.0, 12.0))
 	button.add_theme_font_override("font", _font())
-	button.add_theme_font_size_override("font_size", 36)
+	button.add_theme_font_size_override("font_size", 46)
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.add_theme_color_override("font_color", Color.WHITE)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
 	button.add_theme_color_override("font_pressed_color", Color(1, 0.95, 0.85))
@@ -233,13 +234,13 @@ func _add_slider_row(parent: VBoxContainer, label_text: String,
 		slider: HSlider) -> Label:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
-	var label := _make_label(label_text, 34)
-	label.custom_minimum_size = Vector2(210, 0)
+	var label := _make_label(label_text, 42)
+	label.custom_minimum_size = Vector2(260, 0)
 	label.clip_text = true
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(label)
 	row.add_child(slider)
-	var value := _make_label("100%", 32, INK_SOFT)
+	var value := _make_label("100%", 40, INK_SOFT)
 	value.custom_minimum_size = Vector2(78, 0)
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -336,7 +337,7 @@ func _build_ui() -> void:
 
 	var lang_row := HBoxContainer.new()
 	lang_row.add_theme_constant_override("separation", 18)
-	var lang_label := _make_label("Language", 34)
+	var lang_label := _make_label("Language", 42)
 	lang_label.custom_minimum_size = Vector2(170, 0)
 	lang_label.clip_text = true
 	lang_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
