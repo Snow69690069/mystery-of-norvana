@@ -12,6 +12,7 @@ enum State {
 @export_category("Stats")
 @export var speed: int = 400
 @export var attack_damage: int= 60
+@export var max_hitpoints: int = 150
 @export var hitpoints: int = 150
 
 
@@ -108,6 +109,12 @@ func take_damage(damage_taken: int) -> void:
 	AudioManager.play_player_hurt()
 	if hitpoints <= 0:
 		death()
+
+
+func heal(amount: int) -> void:
+	if state == State.DEAD:
+		return
+	hitpoints = mini(max_hitpoints, hitpoints + amount)
 
 
 func death() -> void:

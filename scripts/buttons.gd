@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal menu(origin: String)
+signal inventory(origin: String)
 
 
 func _ready() -> void:
@@ -14,4 +15,5 @@ func _on_menu_pressed() -> void:
 
 
 func _on_inventory_pressed() -> void:
-	pass # Replace with function body.
+	AudioManager.play_click()
+	inventory.emit("hud")
