@@ -24,6 +24,13 @@ const GRABBER_HL_TEX := UI_FREE + "Buttons/TinyRoundRedButton.png"
 const INK := Color(0.29, 0.17, 0.08)        # dark brown on parchment
 const INK_SOFT := Color(0.45, 0.30, 0.16)
 
+## The panel is laid out at this design size, then scaled (only this
+## overlay, never the global stretch settings) to fit the actual
+## viewport, so it cannot overflow on smaller windows/screens.
+const DESIGN_SIZE := Vector2(1920, 1080)
+
+var _content_root: Control
+
 var _master_slider: HSlider
 var _music_slider: HSlider
 var _sfx_slider: HSlider
@@ -41,6 +48,22 @@ func _ready() -> void:
 	clip_contents = true
 	_build_ui()
 	_refresh_from_settings()
+	_fit_to_viewport()
+	get_viewport().size_changed.connect(_fit_to_viewport)
+
+
+## Scale the design-size content to fit inside the viewport and centre
+## it. The dim layer stays full-screen and unscaled.
+func _fit_to_viewport() -> void:
+	if _content_root == null:
+		return
+	var viewport_size := get_viewport_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	var fit := minf(viewport_size.x / DESIGN_SIZE.x,
+			viewport_size.y / DESIGN_SIZE.y)
+	_content_root.scale = Vector2.ONE * fit
+	_content_root.position = (viewport_size - DESIGN_SIZE * fit) * 0.5
 
 
 func _font() -> Font:
@@ -232,6 +255,12 @@ func _build_ui() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
+	# Everything except the dim lives under a fixed design-size root
+	# that _fit_to_viewport() scales/centres to the real viewport.
+	_content_root = Control.new()
+	_content_root.size = DESIGN_SIZE
+	add_child(_content_root)
+
 	# Full-screen parchment panel with a small margin on every side.
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -239,7 +268,7 @@ func _build_ui() -> void:
 	margin.add_theme_constant_override("margin_right", 24)
 	margin.add_theme_constant_override("margin_top", 18)
 	margin.add_theme_constant_override("margin_bottom", 18)
-	add_child(margin)
+	_content_root.add_child(margin)
 
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
