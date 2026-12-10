@@ -13,7 +13,6 @@ var _sfx_index: int = 0
 var _streams: Dictionary = {}
 var _fade_tween: Tween
 var _music_wanted: bool = false
-var _streams_ready: bool = false
 
 
 func _ready() -> void:
@@ -44,7 +43,6 @@ func _generate_streams() -> void:
 	_streams["player_hurt"] = _make_player_hurt()
 	await get_tree().process_frame
 	_streams["music"] = _make_menu_music()
-	_streams_ready = true
 	if _music_wanted:
 		start_menu_music()
 

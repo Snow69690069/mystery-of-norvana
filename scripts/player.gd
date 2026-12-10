@@ -96,10 +96,14 @@ func attack() -> void:
 	
 	#
 	await get_tree().create_timer(attack_speed).timeout
+	if not is_instance_valid(self) or state == State.DEAD:
+		return
 	state = State.IDLE
 	update_animation()
 
 func take_damage(damage_taken: int) -> void:
+	if state == State.DEAD:
+		return
 	hitpoints -= damage_taken
 	AudioManager.play_player_hurt()
 	if hitpoints <= 0:
@@ -107,6 +111,9 @@ func take_damage(damage_taken: int) -> void:
 
 
 func death() -> void:
+	if state == State.DEAD:
+		return
+	state = State.DEAD
 	print("I died")
 	game_over.emit(false)
 	

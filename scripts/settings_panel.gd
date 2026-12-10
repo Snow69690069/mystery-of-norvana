@@ -44,7 +44,7 @@ var _language_option: OptionButton
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	clip_contents = true
 	_build_ui()
 	_refresh_from_settings()
@@ -252,7 +252,7 @@ func _build_ui() -> void:
 	# Dim the game/menu behind, like the pause overlay.
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.04, 0.07, 0.82)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
 	# Everything except the dim lives under a fixed design-size root
@@ -263,7 +263,7 @@ func _build_ui() -> void:
 
 	# Full-screen parchment panel with a small margin on every side.
 	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 24)
 	margin.add_theme_constant_override("margin_right", 24)
 	margin.add_theme_constant_override("margin_top", 18)

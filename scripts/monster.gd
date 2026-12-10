@@ -71,7 +71,7 @@ func move() -> void:
 	move_and_slide()
 	
 	#
-	if state == State.IDLE or State.CHASE:
+	if state == State.IDLE or state == State.CHASE:
 		if velocity.x < -0.01:
 			$sprite2D.flip_h = true
 		elif velocity.x > 0.01:
@@ -109,16 +109,23 @@ func attack() -> void:
 	update_animation()
 	
 	await get_tree().create_timer(attack_speed).timeout
+	if not is_instance_valid(self) or state == State.DEAD:
+		return
 	state = State.IDLE
 	
 
 func take_damage(damage_taken: int) -> void:
+	if state == State.DEAD:
+		return
 	hitpoints -= damage_taken
 	if hitpoints <= 0:
 		death()
 
 
 func death() -> void:
+	if state == State.DEAD:
+		return
+	state = State.DEAD
 	AudioManager.play_monster_death()
 	print("enemy died")
 	died.emit(exp_reward)

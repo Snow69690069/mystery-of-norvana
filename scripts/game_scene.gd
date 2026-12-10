@@ -121,6 +121,8 @@ func _on_resume_pressed(origin: String) -> void:
 			
 			
 		
-		get_tree().get_first_node_in_group("hud").visible = true
+		var hud := get_tree().get_first_node_in_group("hud") as CanvasItem
+		if hud:
+			hud.visible = SettingsManager.touch_controls
 		if active_buttons_ui:
-			active_buttons_ui.visible = true
+			active_buttons_ui.visible = SettingsManager.touch_controls
